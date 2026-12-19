@@ -39,7 +39,7 @@ BEGIN
             VALUE "InternalName", "CabbirdLauncher\0"
             VALUE "OriginalFilename", "CabbirdLauncher.exe\0"
             VALUE "ProductName", "Cabbird\0"
-            VALUE "ProductVersion", "@PROJECT_VERSION_MAJOR@.@PROJECT_VERSION_MINOR@.@PROJECT_VERSION_PATCH@\0"
+            VALUE "ProductVersion", "@CABBIRD_VERSION_STRING@\0"
         END
     END
     BLOCK "VarFileInfo"

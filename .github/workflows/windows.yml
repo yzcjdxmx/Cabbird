@@ -19,6 +19,7 @@ jobs:
       contents: read
     runs-on: windows-2022
     env:
+      ALPHA_VERSION: ${{ github.repository == 'yzcjdxmx/Cabbird' && github.ref == 'refs/heads/personal/alpha' && format('1.6.0-alpha.{0}', github.run_number) || '' }}
       SCCACHE_DIR: ${{ github.workspace }}/.build/sccache
       SCCACHE_CACHE_SIZE: 2G
       SCCACHE_IDLE_TIMEOUT: 0
@@ -68,6 +69,8 @@ jobs:
           )
           if ($env:GITHUB_REF_TYPE -eq 'tag') {
             $arguments += "-DCABBIRD_RELEASE_VERSION=$env:GITHUB_REF_NAME"
+          } elseif ($env:ALPHA_VERSION) {
+            $arguments += "-DCABBIRD_RELEASE_VERSION=$env:ALPHA_VERSION"
           }
           cmake @arguments
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -101,7 +104,7 @@ jobs:
         if: github.ref_type != 'tag'
         uses: actions/upload-artifact@v4
         with:
-          name: cabbird-runtime-windows-x64
+          name: ${{ env.ALPHA_VERSION && format('Cabbird-{0}-runtime-windows-x64', env.ALPHA_VERSION) || 'cabbird-runtime-windows-x64' }}
           path: .build/ci-artifacts/runtime
           if-no-files-found: error
       - name: Upload CI tools
